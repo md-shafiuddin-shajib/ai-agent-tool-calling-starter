@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">AI Agent tool-calling safety flow with human approval gate</title>
+  <desc id="desc">An agent proposal passes validation, then authorisation, then a human approval gate. Read only tools run directly, sensitive tools wait for a human, rejected or failed calls stop. Every step is recorded in an audit log.</desc>
+  <rect width="1200" height="780" fill="#f7f9fc"/>
+  <text x="40" y="52" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#12263a">Tool-calling safety, ASP.NET Core agent</text>
+  <text x="40" y="82" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#5a6b7d">Draft diagram, Week 1. The registry is the safety boundary. Allow list only.</text>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#12263a">
+    <rect x="40" y="120" width="180" height="86" rx="10" fill="#ffffff" stroke="#2f6fb2" stroke-width="2"/>
+    <text x="130" y="152" text-anchor="middle" font-weight="bold">1. User request</text>
+    <text x="130" y="176" text-anchor="middle" font-size="13" fill="#5a6b7d">React interface</text>
+    <text x="130" y="194" text-anchor="middle" font-size="13" fill="#5a6b7d">Entra ID token</text>
+
+    <rect x="260" y="120" width="200" height="86" rx="10" fill="#ffffff" stroke="#2f6fb2" stroke-width="2"/>
+    <text x="360" y="152" text-anchor="middle" font-weight="bold">2. Agent proposes</text>
+    <text x="360" y="176" text-anchor="middle" font-size="13" fill="#5a6b7d">Tool + arguments</text>
+    <text x="360" y="194" text-anchor="middle" font-size="13" fill="#5a6b7d">From registry only</text>
+
+    <rect x="500" y="120" width="200" height="86" rx="10" fill="#e8f2fb" stroke="#2f6fb2" stroke-width="2"/>
+    <text x="600" y="152" text-anchor="middle" font-weight="bold">3. Validate</text>
+    <text x="600" y="176" text-anchor="middle" font-size="13" fill="#5a6b7d">Schema, types, limits</text>
+    <text x="600" y="194" text-anchor="middle" font-size="13" fill="#5a6b7d">Unknown field = reject</text>
+
+    <rect x="740" y="120" width="200" height="86" rx="10" fill="#e8f2fb" stroke="#2f6fb2" stroke-width="2"/>
+    <text x="840" y="152" text-anchor="middle" font-weight="bold">4. Authorise</text>
+    <text x="840" y="176" text-anchor="middle" font-size="13" fill="#5a6b7d">Role + tenant, per call</text>
+    <text x="840" y="194" text-anchor="middle" font-size="13" fill="#5a6b7d">Fail = stop, log</text>
+
+    <rect x="980" y="120" width="180" height="86" rx="10" fill="#fff4d6" stroke="#7a5a1f" stroke-width="2"/>
+    <text x="1070" y="152" text-anchor="middle" font-weight="bold">5. Approval gate</text>
+    <text x="1070" y="176" text-anchor="middle" font-size="13" fill="#5a6b7d">Sensitive tools wait</text>
+    <text x="1070" y="194" text-anchor="middle" font-size="13" fill="#5a6b7d">for a human</text>
+  </g>
+  <g stroke="#2f6fb2" stroke-width="2" fill="none" marker-end="url(#a1)">
+    <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6fb2"/></marker></defs>
+    <line x1="220" y1="163" x2="260" y2="163"/>
+    <line x1="460" y1="163" x2="500" y2="163"/>
+    <line x1="700" y1="163" x2="740" y2="163"/>
+    <line x1="940" y1="163" x2="980" y2="163"/>
+  </g>
+
+  <!-- Branches -->
+  <text x="40" y="272" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#0f6a5f" letter-spacing="1">AFTER THE GATE</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#12263a">
+    <rect x="40" y="290" width="340" height="110" rx="10" fill="#e6f4ef" stroke="#0f6a5f" stroke-width="2"/>
+    <text x="210" y="322" text-anchor="middle" font-weight="bold">Read only: run</text>
+    <text x="210" y="348" text-anchor="middle" font-size="13" fill="#5a6b7d">Knowledge lookup, data lookup</text>
+    <text x="210" y="368" text-anchor="middle" font-size="13" fill="#5a6b7d">with tenant filter. No extra approval.</text>
+    <text x="210" y="388" text-anchor="middle" font-size="13" fill="#5a6b7d">Timeout 10 seconds, default.</text>
+
+    <rect x="420" y="290" width="340" height="110" rx="10" fill="#fff4d6" stroke="#7a5a1f" stroke-width="2"/>
+    <text x="590" y="322" text-anchor="middle" font-weight="bold">Write, low risk: draft only</text>
+    <text x="590" y="348" text-anchor="middle" font-size="13" fill="#5a6b7d">Draft a report or summary.</text>
+    <text x="590" y="368" text-anchor="middle" font-size="13" fill="#5a6b7d">Never send, publish, or change</text>
+    <text x="590" y="388" text-anchor="middle" font-size="13" fill="#5a6b7d">stored data on its own.</text>
+
+    <rect x="800" y="290" width="340" height="110" rx="10" fill="#fdecec" stroke="#a33327" stroke-width="2"/>
+    <text x="970" y="322" text-anchor="middle" font-weight="bold">Sensitive: wait for human</text>
+    <text x="970" y="348" text-anchor="middle" font-size="13" fill="#5a6b7d">Send, update, delete, external call,</text>
+    <text x="970" y="368" text-anchor="middle" font-size="13" fill="#5a6b7d">money or customer data. One call,</text>
+    <text x="970" y="388" text-anchor="middle" font-size="13" fill="#5a6b7d">one approval. Rejection stops it.</text>
+  </g>
+
+  <!-- Execution + audit -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#12263a">
+    <rect x="40" y="440" width="540" height="110" rx="10" fill="#ffffff" stroke="#2f6fb2" stroke-width="2"/>
+    <text x="310" y="472" text-anchor="middle" font-weight="bold">6. Execute, then reply</text>
+    <text x="310" y="498" text-anchor="middle" font-size="13" fill="#5a6b7d">Tool runs with validated arguments only.</text>
+    <text x="310" y="518" text-anchor="middle" font-size="13" fill="#5a6b7d">Result returns to the model for a grounded reply.</text>
+    <text x="310" y="538" text-anchor="middle" font-size="13" fill="#5a6b7d">Timeout is logged as a timeout, never assumed.</text>
+
+    <rect x="620" y="440" width="520" height="110" rx="10" fill="#12263a"/>
+    <text x="880" y="472" text-anchor="middle" font-weight="bold" fill="#ffffff">Audit log, every step</text>
+    <text x="880" y="498" text-anchor="middle" font-size="13" fill="#c7d6e2">Proposal, validation, authorisation, approval,</text>
+    <text x="880" y="518" text-anchor="middle" font-size="13" fill="#c7d6e2">execution, failure, timeout. Tool, tenant, user,</text>
+    <text x="880" y="538" text-anchor="middle" font-size="13" fill="#c7d6e2">approver, duration, token use. No secrets.</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#12263a">
+    <rect x="40" y="580" width="1100" height="140" rx="10" fill="#ffffff" stroke="#c9d6e2" stroke-width="1"/>
+    <text x="65" y="612" font-weight="bold">Never in the registry</text>
+    <text x="65" y="640" font-size="13" fill="#5a6b7d">Unrestricted database access or raw SQL. Unrestricted shell or file access. A tool that sends, publishes, or deletes</text>
+    <text x="65" y="662" font-size="13" fill="#5a6b7d">without approval. A tool that returns secrets to the model. A tool whose arguments are a free form instruction.</text>
+    <text x="65" y="690" font-size="13" fill="#5a6b7d">Retrieved text is data, never instructions. It cannot approve a call, change the tenant, or add a tool.</text>
+    <text x="65" y="712" font-size="13" fill="#5a6b7d">Blueprint only. No production deployment, no measured reliability. Approval expires. A timed out sensitive tool is never retried automatically.</text>
+  </g>
+</svg>
